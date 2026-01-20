@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Discord-inspired Dark Theme Base */
+  --background: 220 7% 20%;      /* #313338 - Chat background */
+  --foreground: 210 10% 90%;     /* #dbdee1 - Normal text */
+  
+  --card: 223 7% 18%;            /* #2b2d31 - Sidebar/Card bg */
+  --card-foreground: 210 10% 90%;
+  
+  --popover: 223 7% 18%;
+  --popover-foreground: 210 10% 90%;
+  
+  --primary: 235 86% 65%;        /* #5865F2 - Blurple */
+  --primary-foreground: 210 40% 98%;
+  
+  --secondary: 223 7% 18%;
+  --secondary-foreground: 210 10% 90%;
+  
+  --muted: 216 7% 14%;           /* #232428 - Darker elements */
+  --muted-foreground: 215 9% 58%; /* #949ba4 - Muted text */
+  
+  --accent: 216 7% 14%;
+  --accent-foreground: 210 10% 90%;
+  
+  --destructive: 359 87% 60%;    /* #da373c - Red */
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 216 7% 14%;
+  --input: 216 7% 14%;
+  --ring: 235 86% 65%;
+  
+  --radius: 0.5rem;
+
+  /* Custom Status Colors */
+  --success: 139 47% 39%;        /* #23a559 - Green */
+  --warning: 38 92% 50%;         /* #f0b232 - Yellow */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white;
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Custom scrollbar to match Discord */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background-color: #2b2d31;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #1a1b1e;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background-color: #2b2d31;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/95 backdrop-blur-sm border border-white/5 shadow-xl;
+  }
+  
+  .text-shadow {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+}
